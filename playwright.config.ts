@@ -10,6 +10,7 @@ dotenv.config({ path: path.resolve(__dirname, '.env'), quiet: true })
  */
 export default defineConfig({
   testDir: './tests/src/Playwright',
+  globalTeardown: './tests/src/Playwright/global.teardown.ts',
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
