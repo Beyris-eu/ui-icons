@@ -18,7 +18,7 @@ function ui_icons_patterns_update_11201(): string {
 
   // A copy of config/install when this update was written. The popover is
   // optional, the sources fall back to the autocomplete while it is off.
-  $config->set('icon_selector', 'icon_popover')->save(TRUE);
+  $config->set('icon_selector', 'icon_popover')->save();
 
   return 'Added the icon selector setting.';
 }
