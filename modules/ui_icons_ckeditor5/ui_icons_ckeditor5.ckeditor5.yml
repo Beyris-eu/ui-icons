@@ -15,7 +15,8 @@ ui_icons_ckeditor5_icon:
         # autoResize, the only code converting it to pixels, and jQuery UI
         # then leaves the dialog content 0px high.
         dialogSettings:
-          dialogClass: ui-icons-widget-modal
+          classes:
+            ui-dialog: ui-icons-widget-modal
           title: Insert Icon
 
   # Configuration that will be used directly by Drupal.

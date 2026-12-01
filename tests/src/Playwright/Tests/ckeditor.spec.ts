@@ -248,6 +248,7 @@ for (const data of insertCases) {
       await button.click()
 
       await expect(page.locator('#drupal-modal')).toBeVisible()
+      await expect(page.locator('.ui-dialog:has(#drupal-modal)')).toHaveClass(/\bui-icons-widget-modal\b.*\bui-dialog--narrow\b/)
       await expect(page.locator('[name="icon[icon_id]"]')).toBeVisible()
     })
 

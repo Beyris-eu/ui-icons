@@ -5,6 +5,7 @@ icon:
     theme:
       css/ckeditor.icon.css: {}
   dependencies:
+    - core/drupal
     - ckeditor5/ckeditor5
 
 # Loaded in the text format configuration form to provide styling for the icon
