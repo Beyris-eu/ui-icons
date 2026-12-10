@@ -83,8 +83,8 @@
       }
       return item;
     });
-    return multiple
-      ? items.filter((item) => item !== null)
-      : (items[0] ?? null);
+    // Canvas skips a field whose transform returns null and keeps its
+    // previous value, so a cleared icon would stay on the page.
+    return multiple ? items.filter((item) => item !== null) : (items[0] ?? []);
   };
 })(Drupal);
