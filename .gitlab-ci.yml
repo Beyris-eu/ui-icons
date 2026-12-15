@@ -185,7 +185,7 @@ cspell:
   needs:
     - composer
   before_script:
-    - curl -fsSL https://phpmd.org/static/latest/phpmd.phar -o vendor/bin/phpmd
+    - curl -fsSL https://phpmd.org/static/2.15.0/phpmd.phar -o vendor/bin/phpmd
     - chmod +x vendor/bin/phpmd
   script:
     - php --version
