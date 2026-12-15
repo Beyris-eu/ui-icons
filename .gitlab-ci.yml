@@ -64,7 +64,6 @@ variables:
   _E2E_DB_VERSION:
     value: '3'
     description: 'Database version for the E2E jobs: 3 for sqlite, 8 for mysql.'
-  CI_MAIN_PROJECT_NAME: ui_icons
   KUBERNETES_CPU_REQUEST: 16
   # Test image, @see https://github.com/DevDrupal33/playwright-drupal-tests
   # What CI takes from it is the Playwright browsers baked at
@@ -185,24 +184,24 @@ cspell:
   needs:
     - composer
   before_script:
-    - curl -fsSL https://phpmd.org/static/2.15.0/phpmd.phar -o vendor/bin/phpmd
+    - curl -fsSL "https://phpmd.org/static/${_PHPMD_VERSION:-2.15.0}/phpmd.phar" -o vendor/bin/phpmd
     - chmod +x vendor/bin/phpmd
   script:
     - php --version
     - vendor/bin/phpmd --version
     - |
-      BASELINE_FILE="${_WEB_ROOT}/modules/custom/${CI_MAIN_PROJECT_NAME}/.phpmd.baseline.xml"
-      PHPMD_CONFIG="${_WEB_ROOT}/modules/custom/${CI_MAIN_PROJECT_NAME}/.phpmd.xml"
+      BASELINE_FILE="${DRUPAL_PROJECT_FOLDER}/.phpmd.baseline.xml"
+      PHPMD_CONFIG="${DRUPAL_PROJECT_FOLDER}/.phpmd.xml"
       if [ -f "$BASELINE_FILE" ]; then
-        sed -i "s#/builds/project/${CI_MAIN_PROJECT_NAME}#${CI_PROJECT_DIR}#g" "$BASELINE_FILE"
+        sed -i "s#/builds/project/${PROJECT_NAME}#${CI_PROJECT_DIR}#g" "$BASELINE_FILE"
       fi
       if [ -f "$PHPMD_CONFIG" ]; then
         BASELINE_ARG=""
         if [ -f "$BASELINE_FILE" ]; then
           BASELINE_ARG="--baseline-file $BASELINE_FILE"
         fi
-        vendor/bin/phpmd "${_WEB_ROOT}/modules/custom/${CI_MAIN_PROJECT_NAME}" gitlab "$PHPMD_CONFIG" --exclude 'tests/*,**/tests/*' $BASELINE_ARG > phpmd-quality-report.json || true
-        vendor/bin/phpmd "${_WEB_ROOT}/modules/custom/${CI_MAIN_PROJECT_NAME}" text "$PHPMD_CONFIG" --exclude 'tests/*,**/tests/*' $BASELINE_ARG
+        vendor/bin/phpmd "${DRUPAL_PROJECT_FOLDER}" gitlab "$PHPMD_CONFIG" --exclude 'tests/*,**/tests/*' $BASELINE_ARG > phpmd-quality-report.json || true
+        vendor/bin/phpmd "${DRUPAL_PROJECT_FOLDER}" text "$PHPMD_CONFIG" --exclude 'tests/*,**/tests/*' $BASELINE_ARG
       else
         echo "[Notice] File .phpmd.xml not found at ${PHPMD_CONFIG}, skipping phpmd."
       fi
