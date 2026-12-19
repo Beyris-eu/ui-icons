@@ -173,6 +173,14 @@ cspell:
   variables:
     _CSPELL_IGNORE_PATHS: '**/translations/, **/composer.json, *.po, **/build/icon.js, *.neon, **/env.dist, **/*.patch, **/tests/src/Playwright, **/tests/**/*.yml, mkdocs.yml, CHANGELOG.md, AGENTS.md'
 
+twig-cs-fixer:
+  # The job reads core's config, shipped from 11.5, but drupal/field_sample_value
+  # 1.1.1 caps core below 11.5, so CI builds 11.4. The config only needs the
+  # twig-cs-fixer from core-dev and a parser class 11.4 already has. Drop this
+  # once the build resolves core 11.5.
+  before_script:
+    - test -e $_WEB_ROOT/core/.twig-cs-fixer.php || curl -fsS https://git.drupalcode.org/project/drupal/-/raw/11.5.x/core/.twig-cs-fixer.php -o $_WEB_ROOT/core/.twig-cs-fixer.php
+
 ## PHPMD job in Drupal CI ##
 
 .skip-phpmd-rule: &skip-phpmd-rule
